@@ -1,0 +1,15 @@
+[Unit]
+Description=oimo-bot-release Discord bot
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=%h/python-workspace/oimo-bot-release
+Environment=PYTHONUNBUFFERED=1
+Environment=PATH=%h/python-workspace/oimo-bot-release/env/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/python-workspace/oimo-bot-release/env/bin/python oimo_bot_release.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
